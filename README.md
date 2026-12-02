@@ -112,7 +112,13 @@ I could not find work that controls the number of training epochs on distilled s
 
 ## Reproduce
 
-Training and generation ran on one RTX PRO 6000 (97GB), torch 2.8, transformers 5.23. Paths in the code point to `/root/autodl-tmp`; put the models and `data/` there.
+Training and generation ran on one RTX PRO 6000 (97GB), torch 2.8, transformers 5.23. Paths in the code point to `/root/autodl-tmp`; put the models and `data/` there. Models: Qwen2.5-0.5B-Instruct, Qwen2.5-3B-Instruct, Llama-3.2-1B-Instruct (`model.safetensors` sha256 `1ff795ff6a07e6a68085d206fb84417da2f083f68391c2843cd2b8ac6df8538f`, same as on Hugging Face).
+
+What can and cannot be checked from this repository:
+
+- Everything computed from written outputs (correct / new answer / old answer / Xie metric / template / test, and all differences) is recomputed by `make_tables.py` from `results/`.
+- "token acc." and "exact solutions" need the trained model. The trained checkpoints are not included (about 1GB each); these two columns are the values saved at run time (`汇总` in each `ep*.json`, also printed in `results/logs/`). To check them, retrain.
+- The same code and seed can give slightly different numbers on a different GPU (in an earlier project, 5.2690 vs 5.2841 on two GPU types). Retraining elsewhere should match the pattern, not every digit.
 
 ```bash
 python code/distill.py teach 3B                                # teacher writes solutions (already in data/)
